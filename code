@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --job-name=isoform_bc02
+#SBATCH --partition=unlimited
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=96G
+#SBATCH --time=10-00:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=mma@einsteinmed.edu
+#SBATCH --output=bc02_map.out
+#SBATCH --error=bc02_map.err
+
+module load minimap2
+module load samtools
+
+minimap2 -t 16 -ax map-hifi \
+sqanti3_advanced_fixed_corrected.dedup.fasta \
+bc02.fa | \
+samtools view -bS | \
+samtools sort -o bc02.bam
+
+samtools index bc02.bam
